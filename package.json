@@ -1,0 +1,44 @@
+{
+  "name": "rep-reg1s-manager",
+  "version": "1.0.0",
+  "description": "Управление журналами регистрации 1С",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node src/parser.test.js",
+    "build:win": "electron-builder --win portable --x64 && electron-builder --win portable --ia32",
+    "build:dir": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.rep-reg1s.manager",
+    "productName": "RepReg1S Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "db-coding.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "db-coding.ico"
+    },
+    "portable": {
+      "artifactName": "RepReg1S-${arch}-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^22.3.27",
+    "electron-builder": "^26.15.3",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.3"
+  }
+}
